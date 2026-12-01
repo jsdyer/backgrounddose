@@ -1,16 +1,62 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "backgrounddose",
+  "title": "Background Dose",
+  "description": "Compare monthly environmental gamma radiation readings from Health Canada monitoring stations across Canada.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "radiation",
+    "monitoring stations",
+    "gamma radiation",
+    "Health Canada"
+  ],
+  "icon": "activity",
+  "url": "/backgrounddose/",
+  "source": "https://github.com/jsdyer/backgrounddose",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
-  }
+    "mode": "snapshot",
+    "detail": "Health Canada’s monthly total air KERMA and three noble-gas series for Fixed Point Surveillance stations across Canada.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "label": "Station files checked",
+        "url": "https://coolcode.ca/backgrounddose/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "station-months"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Canadian radiation station comparisons"
+  },
+  "dataset": {
+    "title": "Dose Data from the Fixed Point Surveillance Network",
+    "section": "sources",
+    "file": "data/catalogue.json",
+    "format": "JSON"
+  },
+  "use_cases": [
+    {
+      "title": "Monthly background radiation in Halifax and Dartmouth",
+      "path": "results/halifax-dartmouth-background-radiation/"
+    },
+    {
+      "title": "Monthly background radiation in Victoria and Nanaimo",
+      "path": "results/victoria-nanaimo-background-radiation/"
+    },
+    {
+      "title": "Monthly background radiation in Whitehorse and Yellowknife",
+      "path": "results/whitehorse-yellowknife-background-radiation/"
+    }
+  ]
 }

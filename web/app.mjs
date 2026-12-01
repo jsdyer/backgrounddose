@@ -1,40 +1,47 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+import {compare, display, label, measures, summary} from './model.mjs';
+const form = document.querySelector('#compare');
+const controls = Object.fromEntries(['a','b','year','measure'].map(key => [key, form.elements.namedItem(key)]));
+const status = document.querySelector('#summary');
+const table = document.querySelector('#table');
+const routes = new URL('data/catalogue.json', import.meta.url);
+const cell = (tag, text) => {const element = document.createElement(tag); element.textContent = text; return element;};
+
+async function start() {
+  const response = await fetch(routes);
+  if (!response.ok) throw Error('Station file unavailable');
+  const {stations} = await response.json();
+  const query = new URLSearchParams(location.search);
+  for (const [name, control] of Object.entries(controls)) {
+    const value = query.get(name);
+    if ([...control.options].some(option => option.value === value)) control.value = value;
+  }
+  function render() {
+    const {a, b, year, measure} = Object.fromEntries(new FormData(form));
+    const rows = compare(stations, a, b, year, Number(measure));
+    status.textContent = summary(rows, stations[a].name, stations[b].name, year);
+    document.querySelector('#period').textContent = measures[measure] + ' in ' + year + ' (nGy per month)';
+    table.tHead.rows[0].cells[1].textContent = label(stations[a]);
+    table.tHead.rows[0].cells[2].textContent = label(stations[b]);
+    const max = Math.max(1, ...rows.flatMap(row => [row.left,row.right]).filter(v => typeof v === 'number'));
+    const body = document.createElement('tbody');
+    for (const row of rows) {
+      const tr = body.insertRow();
+      const heading = cell('th', row.month); heading.scope = 'row'; tr.append(heading);
+      for (const [key, value] of [['a', row.left], ['b', row.right]]) {
+        const td = cell('td', display(value)); td.className = 'pair-' + key;
+        if (typeof value === 'number') {
+          const bar = document.createElement('span'); bar.className = 'bar'; bar.style.width = (100 * value / max) + '%'; td.append(bar);
+        }
+        tr.append(td);
+      }
     }
+    table.tBodies[0].replaceWith(body);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const url = new URL(location.href); url.search = new URLSearchParams(new FormData(form)).toString();
+    history.replaceState(null, '', url); render();
   });
+  render(); form.querySelector('button').disabled = false;
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+start().catch(() => {document.querySelector('#load-status').textContent = 'The interactive data file could not be loaded. The saved comparison remains available below.';});

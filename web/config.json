@@ -1,0 +1,8 @@
+{
+  "package": "f7d4c308-83e0-4e07-8f55-64a005c146cc",
+  "examples": [
+    {"slug":"halifax-dartmouth-background-radiation","title":"Monthly background radiation in Halifax and Dartmouth","a":"halifax-west-st","b":"halifax-dartmouth","year":2025},
+    {"slug":"victoria-nanaimo-background-radiation","title":"Monthly background radiation in Victoria and Nanaimo","a":"vancouver-island-victoria","b":"vancouver-island-nanaimo","year":2025},
+    {"slug":"whitehorse-yellowknife-background-radiation","title":"Monthly background radiation in Whitehorse and Yellowknife","a":"regional-whitehorse","b":"regional-yellowknife","year":2025}
+  ]
+}
