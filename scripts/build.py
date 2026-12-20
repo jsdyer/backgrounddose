@@ -66,7 +66,7 @@ def controls(stations, example, years):
     fields = [select('a', 'First station', items, example['a']), select('b', 'Second station', items, example['b']),
               select('year', 'Observation year', [(i,i) for i in years], example['year']),
               select('measure', 'Measurement', list(enumerate(MEASURES)), 3)]
-    return ('<section><h2>Compare stations</h2><form id="compare" class="controls">' + ''.join(fields) +
+    return ('<section class="settings"><h2>Compare stations</h2><form id="compare" class="controls">' + ''.join(fields) +
             '<button type="submit" disabled>Compare readings</button></form><p id="load-status" role="status"></p>'
             '<small>Selections stay in this tab and in your shareable URL.</small><noscript>Read the saved comparison below, or choose a result from the directory.</noscript></section>')
 
@@ -103,7 +103,7 @@ def build(root=ROOT):
             prefix = '../' * path.count('/') or './'
             values = {'ASSET_PREFIX':prefix, 'TITLE':e(heading), 'PAGE_TITLE':e(title), 'DESCRIPTION':e(description),
                       'TOOL_ID':tool['id'], 'SOURCE_URL':tool['source'], 'COVERAGE':e(coverage), 'BODY':body,
-                      'SCRIPT':'<script type="module" src="./app.mjs"></script>' if not path else '',
+                      'SCRIPT':'<script type="module" src="./app.mjs?v=station1"></script>' if not path else '',
                       'COMMITMENTS':'<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>',
                       'VISIT_COUNTER':'<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>',
                       'ISSUE_LINK':'<a href="https://coolcode.ca/report/?tool=backgrounddose" referrerpolicy="no-referrer">Report an issue</a>'}
@@ -124,7 +124,24 @@ def build(root=ROOT):
         default = examples[0]
         links = result_links(examples, './results/')
         write('', 'Compare monthly background radiation at Canadian stations', tool['title'], intro,
-              controls(stations, default, years) + '<section>'+compare(stations, default)+'</section><section><h2>Saved station comparisons</h2>'
+              '<div class="console">' + controls(stations, default, years) + '''
+              <section id="monitor" hidden tabindex="-1" aria-labelledby="mode">
+                <h2 id="mode"></h2>
+                <div class="reading" aria-live="polite" aria-atomic="true">
+                  <div class="pair-a"><span id="site-a"></span><strong id="reading-a"></strong></div>
+                  <div class="pair-b"><span id="site-b"></span><strong id="reading-b"></strong></div>
+                  <p id="difference"></p>
+                </div>
+                <div class="scale">Select a month <span id="scale"></span></div>
+                <div id="months" role="group" aria-label="Monthly readings"></div>
+                <div class="actions">
+                  <button id="widest" type="button">Largest gap</button>
+                  <button id="recent" type="button">Latest pair</button>
+                  <a id="detail">Table row</a>
+                  <a id="csv">Source CSV</a>
+                </div>
+              </section>
+              </div><section>'''+compare(stations, default)+'</section><section><h2>Saved station comparisons</h2>'
               + links + '<a href="./results/">Station comparison directory</a></section>')
         write('results/', 'Canadian radiation station comparisons', 'Canadian radiation station comparisons',
               'Read monthly gamma radiation totals from paired Health Canada monitoring stations and trace each comparison to its source.',

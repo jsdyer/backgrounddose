@@ -2,15 +2,23 @@
 <html lang="en-CA">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>{{PAGE_TITLE}} · CoolCode</title>
-<link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">{{SCRIPT}}
+<link rel="stylesheet" href="{{ASSET_PREFIX}}style.css?v=station1">{{SCRIPT}}
 {{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<main id="main">
+<div class="mast"><div class="wrap">
+<div class="title-group">
+<div class="eyebrow">Fixed Point Surveillance</div>
+<h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+</div>
+</div></div>
+<div class="wrap">
 {{BODY}}
 <section id="sources"><h2>Reading the measurements</h2>
 <p>Health Canada's Fixed Point Surveillance network records gamma radiation in air. Total air KERMA includes natural background and other external gamma sources. The three gas series are reported separately. Values are calendar-month totals in nanograys (nGy). Month length affects comparisons.</p>
+<p>In the chart, each month shows the first station on the left and the second on the right. A dot marks an entry without a number. Select a month to see its status. The largest gap is the greatest absolute difference between two numeric readings in the same month. Ties go to the later month. To verify a reading, open the source CSV for the selected year and match the system, station, month and measurement.</p>
 <p>“Below detection” is the source’s dash. The monthly detection limits are 6 nGy for argon-41 and 3 nGy for each xenon isotope. “Uncollected” is the source’s x for an equipment or transfer issue. An empty or absent row has no published value. Differences use paired numeric observations only. A station measures its own site and cannot establish an individual’s dose.</p>
 <p>{{COVERAGE}} <a href="https://open.canada.ca/data/en/dataset/f7d4c308-83e0-4e07-8f55-64a005c146cc">Health Canada data and dictionary</a> · <a href="https://www.canada.ca/en/health-canada/services/health-risks-safety/radiation/understanding/measurements.html">Earlier Health Canada tables</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> · <a href="{{ASSET_PREFIX}}data/catalogue.json">Download this snapshot</a></p></section>
-<section><h2>Related tools</h2><p><a href="/radonregions/">Explore indoor radon survey results by health region</a> · <a href="/field-notes/halifax-dartmouth-gamma-readings/">How did Halifax and Dartmouth’s monthly gamma readings compare in 2025?</a> · <a href="/ask/#station-radiation">Ask the Record</a></p></section></main>
+<section><h2>Related tools</h2><p><a href="/radonregions/">Explore indoor radon survey results by health region</a> · <a href="/field-notes/halifax-dartmouth-gamma-readings/">How did Halifax and Dartmouth’s monthly gamma readings compare in 2025?</a> · <a href="/ask/#station-radiation">Ask the Record</a></p></section></div></main>
 <footer><a href="https://coolcode.ca/">CoolCode.ca</a> · {{ISSUE_LINK}}</footer></body></html>

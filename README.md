@@ -6,6 +6,12 @@
 The Halifax and Dartmouth example opens with published monthly gamma measurements already on screen. Choose any two stations to compare the same calendar months, or select argon-41, xenon-133 or xenon-135. Each bar uses the same scale as its partner. Short months have fewer days to accumulate dose. Below-detection readings and equipment gaps retain their source meanings. The tool compares outdoor station observations and cannot estimate anyone’s personal dose.
 <!-- /coolcode:guide -->
 
+## Inspect a month
+
+Press **Compare readings** to apply the station pair, year and measurement. Select a month on the chart to read the two station values, highlight the matching table row and include that month in the URL. The optional `month` parameter runs from 1 to 12. **Table row** jumps to the values and the year’s CSV link opens Health Canada’s file. Match the system, station, month and measurement column.
+
+Both bars start at zero and share the largest numeric reading for that year, pair and measurement. A dot marks a nonnumeric entry. Select it to see the source status. **Largest gap** shows the greatest absolute difference among paired numeric readings, using the later month for ties. **Latest pair** returns to the last month with two numbers. If none qualify, both shortcuts are disabled and the chart opens at the latest month with a value or status, or January for an empty year.
+
 ## Source and interpretation
 
 Health Canada publishes the [Fixed Point Surveillance monthly dose CSVs and dictionary](https://open.canada.ca/data/en/dataset/f7d4c308-83e0-4e07-8f55-64a005c146cc) under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). This edition begins in January 2025, when the consolidated English CSVs begin. [Earlier annual tables](https://www.canada.ca/en/health-canada/services/health-risks-safety/radiation/understanding/measurements.html) are available from Health Canada. This tool displays published monthly totals in nanograys per calendar month.
