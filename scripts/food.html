@@ -1,0 +1,22 @@
+<section id="food" aria-labelledby="food-title">
+  <span class="study-byline">Total Diet Study · Potassium-40 · 2013–2020</span>
+  <h2 id="food-title">Which food had more activity per kilogram?</h2>
+  <p>Compare two foods on the same 1 kg basis. Pick a food below to reveal which had more naturally occurring potassium-40 activity.</p>
+  <div class="tray-head"><label>City and study round<select id="food-round"></select></label><button id="food-draw">Deal two more foods</button></div>
+  <div class="tray">
+    <div><label>First food<select id="food-a"></select></label><button id="food-vote-a"><span class="food-art" aria-hidden="true"></span><strong>Pick A</strong><span>1 kg</span></button></div>
+    <div><label>Second food<select id="food-b"></select></label><button id="food-vote-b"><span class="food-art" aria-hidden="true"></span><strong>Pick B</strong><span>1 kg</span></button></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="food-HH04" stroke="#512e20" stroke-width="3" stroke-linejoin="round"><path fill="#ffbf2a" d="M19 48Q75 65 83 13L79 6L89 3L92 13Q99 79 23 63L14 54Z"/><path fill="#ffe667" d="M9 40Q63 60 83 13Q82 57 30 60L8 49Z"/><path fill="#512e20" d="M8 49L4 44L7 40L12 45ZM79 6L89 3L89 7L82 9Z"/></g>
+    <g id="food-GG17" stroke="#722821" stroke-width="2"><path fill="#e65836" d="M20 5H83L78 37L84 70H19L25 37Z"/><path fill="#fff2d2" d="M22 21L81 15L79 45L23 53Z"/><path d="M23 10H80M22 65H81" fill="none"/><g fill="#ffcd43"><ellipse cx="57" cy="32" rx="16" ry="11" transform="rotate(-25 57 32)"/><ellipse cx="42" cy="38" rx="13" ry="10" transform="rotate(30 42 38)"/></g></g>
+    <g id="food-pack" stroke="#163849" stroke-width="2.5"><rect x="25" y="10" width="52" height="58" rx="10" fill="#78c4ae"/><path fill="#fff" d="M25 25H77V53H25Z"/><rect x="23" y="4" width="56" height="10" rx="2" fill="#23696f"/></g>
+  </defs></svg>
+  <div id="food-result" role="status"></div>
+  <div id="food-pairs"></div>
+  <details><summary>Read the lab records</summary><p>One becquerel is one decay per second. Compare activity in equal masses of food as consumed, in Bq/kg. These composite samples cannot establish anyone’s dose or the safety of a food. Values below detection stay unscored.</p>
+  <p id="food-evidence"></p><p><a href="https://open.canada.ca/data/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0/resource/2066f835-1750-46a0-b151-5fed6845de60/download/total-diet-study-radionuclides-results-2000-2020.csv">Health Canada CSV, 13.5 MB</a> · Rows count the header as 1. Select Potassium-40, As consumed, Bq/Kg. LOD and MDL are detection limits.</p></details>
+  <p id="food-error" role="alert" hidden></p>
+  <div class="study-foot"><a id="food-link" href="#food">Link to this view</a> · <a href="https://open.canada.ca/data/en/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0">Health Canada source</a> · <a href="./food-2026-12-24.json">Local data (JSON)</a> · Captured 24 Dec 2026</div>
+  <noscript><p>Enable JavaScript to play. Guess which food had more potassium-40 activity. In Halifax in 2015 plain chips measured 439.5 Bq/kg and bananas 163.8 Bq/kg. Try another city or select two other foods.</p></noscript>
+</section>

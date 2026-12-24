@@ -1,0 +1,12 @@
+{
+  "captured": "2026-12-24",
+  "source": "https://open.canada.ca/data/en/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0",
+  "file": "https://open.canada.ca/data/dataset/062c769f-57d7-432e-9d33-1e333a87d6d0/resource/2066f835-1750-46a0-b151-5fed6845de60/download/total-diet-study-radionuclides-results-2000-2020.csv",
+  "sha256": "cf2896129b4f7f6f0e6876f4bc366f05e4a8479b869ba1a114eeb68fcfc48d83",
+  "expected": 1274,
+  "defaults": {
+    "city": "Halifax",
+    "first": "HH04",
+    "second": "GG17"
+  }
+}

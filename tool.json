@@ -1,14 +1,18 @@
 {
   "id": "backgrounddose",
   "title": "Background Dose",
-  "description": "Compare monthly environmental gamma radiation readings from Health Canada monitoring stations across Canada.",
+  "description": "Compare monthly gamma readings from Canadian monitoring stations or guess which foods had more potassium-40 per kilogram.",
   "category": "explorers",
   "tags": [
     "Canada",
     "radiation",
     "monitoring stations",
     "gamma radiation",
-    "Health Canada"
+    "Health Canada",
+    "potassium-40",
+    "bananas",
+    "potato chips",
+    "Total Diet Study"
   ],
   "icon": "activity",
   "url": "/backgrounddose/",
@@ -17,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Health Canada’s monthly total air KERMA and three noble-gas series for Fixed Point Surveillance stations across Canada.",
+    "detail": "Health Canada station measurements and a separate, fixed selection of potassium-40 results from the 2000–2020 Total Diet Study.",
     "cadence": "Weekly",
     "probes": [
       {

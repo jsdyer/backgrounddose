@@ -103,7 +103,7 @@ def build(root=ROOT):
             prefix = '../' * path.count('/') or './'
             values = {'ASSET_PREFIX':prefix, 'TITLE':e(heading), 'PAGE_TITLE':e(title), 'DESCRIPTION':e(description),
                       'TOOL_ID':tool['id'], 'SOURCE_URL':tool['source'], 'COVERAGE':e(coverage), 'BODY':body,
-                      'SCRIPT':'<script type="module" src="./app.mjs?v=station1"></script>' if not path else '',
+                      'SCRIPT':'<script type="module" src="./app.mjs?v=station1"></script><script type="module" src="./food.mjs"></script><link rel="stylesheet" href="./food.css">' if not path else '',
                       'COMMITMENTS':'<p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>',
                       'VISIT_COUNTER':'<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>',
                       'ISSUE_LINK':'<a href="https://coolcode.ca/report/?tool=backgrounddose" referrerpolicy="no-referrer">Report an issue</a>'}
@@ -124,7 +124,7 @@ def build(root=ROOT):
         default = examples[0]
         links = result_links(examples, './results/')
         write('', 'Compare monthly background radiation at Canadian stations', tool['title'], intro,
-              '<div class="console">' + controls(stations, default, years) + '''
+              '<a class="study-jump" href="#food">Bananas or chips? ↓</a><div class="console">' + controls(stations, default, years) + '''
               <section id="monitor" hidden tabindex="-1" aria-labelledby="mode">
                 <h2 id="mode"></h2>
                 <div class="reading" aria-live="polite" aria-atomic="true">
@@ -141,7 +141,7 @@ def build(root=ROOT):
                   <a id="csv">Source CSV</a>
                 </div>
               </section>
-              </div><section>'''+compare(stations, default)+'</section><section><h2>Saved station comparisons</h2>'
+              </div><section>'''+compare(stations, default)+'</section>' + (root / 'scripts/food.html').read_text() + '<section><h2>Saved station comparisons</h2>'
               + links + '<a href="./results/">Station comparison directory</a></section>')
         write('results/', 'Canadian radiation station comparisons', 'Canadian radiation station comparisons',
               'Read monthly gamma radiation totals from paired Health Canada monitoring stations and trace each comparison to its source.',
